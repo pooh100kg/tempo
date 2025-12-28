@@ -3,7 +3,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     
     // ОПРЕДЕЛЯЕМ ТИП УСТРОЙСТВА
-    // Грубая проверка: если тач или ширина меньше 1024px — считаем мобильным
     const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024;
     const body = document.body;
 
@@ -266,31 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
         }
-        
-        // --- DECODER EFFECT ---
-        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        document.querySelectorAll('.nav-btn, .cta-btn, .show-more-btn').forEach(btn => {
-            const textSpan = btn.querySelector('.btn-text');
-            if(!textSpan) return;
-            textSpan.dataset.value = textSpan.textContent; 
-            btn.addEventListener('mouseenter', () => {
-                let iter = 0;
-                clearInterval(btn.interval);
-                btn.interval = setInterval(() => {
-                    textSpan.innerText = textSpan.innerText.split("").map((_, i) => {
-                        if(i < iter) return textSpan.dataset.value[i];
-                        return letters[Math.floor(Math.random() * 26)];
-                    }).join("");
-                    if(iter >= textSpan.dataset.value.length) clearInterval(btn.interval);
-                    iter += 1/2; 
-                }, 30);
-            });
-            btn.addEventListener('mouseleave', () => {
-                clearInterval(btn.interval);
-                textSpan.innerText = textSpan.dataset.value;
-            });
-        });
-    } // Конец PC логики
+    } // Конец PC логики (ДЕКОДЕР УДАЛЕН)
 
     // =========================================================
     // 7. ACCORDION

@@ -4,11 +4,9 @@
     --bg-base: #020202;
     --text-main: #ECECEC; 
     --text-muted: rgba(236, 236, 236, 0.6);
-    --glass-nav: rgba(10, 10, 10, 0.7);
     
-    /* НОВЫЙ ЦВЕТ: Более мягкий #FF8040 */
+    /* Акцентный оранжевый */
     --accent: #FF8040; 
-    --accent-glow: rgba(255, 128, 64, 0.3); /* Свечение слабее */
     
     --font-headings: 'SF Pro Display', sans-serif;
     --font-body: 'SF Pro Display', sans-serif;
@@ -56,50 +54,75 @@ header.hide { transform: translateY(-100%); }
 .header-inner { display: flex; justify-content: space-between; align-items: center; pointer-events: all; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.4rem; text-decoration: none !important; color: #FFF !important; font-family: var(--font-headings); text-transform: uppercase; }
 .avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); }
-.nav-glass { position: absolute; left: 50%; transform: translateX(-50%); background: rgba(10, 10, 10, 0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); padding: 6px; border-radius: 100px; display: flex; gap: 6px; pointer-events: all; }
+.nav-glass { position: absolute; left: 50%; transform: translateX(-50%); background: rgba(10, 10, 10, 0.3); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); padding: 6px; border-radius: 100px; display: flex; gap: 6px; pointer-events: all; }
 
-/* --- BUTTONS --- */
+/* =========================================
+   ЖИДКОЕ СТЕКЛО (LIQUID GLASS BUTTONS)
+   ========================================= */
+
 .nav-btn, .cta-btn, .show-more-btn { 
-    position: relative; padding: 12px 30px; border-radius: 50px; 
-    border: 1px solid rgba(255,255,255,0.15); 
-    color: #FFFFFF; font-size: 0.8rem; font-weight: 500; text-decoration: none; 
-    text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-body);
-    display: inline-flex; justify-content: center; align-items: center;
-    background: transparent; transition: all 0.3s ease; overflow: hidden;
-}
-.nav-btn:hover, .show-more-btn:hover { 
-    border-color: var(--accent); color: var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow); transform: translateY(-2px);
+    position: relative; 
+    padding: 12px 30px; 
+    border-radius: 50px; 
+    color: #FFFFFF; 
+    font-size: 0.8rem; 
+    font-weight: 600; 
+    text-decoration: none; 
+    text-transform: uppercase; 
+    letter-spacing: 0.05em; 
+    font-family: var(--font-body);
+    display: inline-flex; 
+    justify-content: center; 
+    align-items: center;
+    transition: all 0.4s ease; 
+    overflow: hidden;
+    
+    /* Эффект стекла */
+    background: rgba(255, 255, 255, 0.03); /* Очень прозрачная основа */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Обводка: сверху ярче (блик), снизу темнее */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.4); 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    /* Тени для объема (внутренние блики и внешняя тень) */
+    box-shadow: 
+        inset 0 0 15px rgba(255, 255, 255, 0.05), /* Внутреннее свечение */
+        inset 0 5px 10px rgba(255, 255, 255, 0.1), /* Блик сверху внутри */
+        0 10px 20px rgba(0, 0, 0, 0.3); /* Тень снаружи */
 }
 
-/* СПОКОЙНЫЕ ЯНТАРНЫЕ КНОПКИ */
-.cta-btn, .tg-btn, #contact-btn {
-    border-color: var(--accent);  
-    color: var(--accent);        
-    /* Очень мягкое, еле заметное свечение в покое */
-    box-shadow: 0 0 10px rgba(255, 128, 64, 0.1), inset 0 0 5px rgba(255, 128, 64, 0.05);
-}
-.cta-btn:hover, .tg-btn:hover, #contact-btn:hover {
-    background: rgba(255, 128, 64, 0.1); 
-    border-color: #FF9050; 
-    color: #FFF;     
-    /* При наведении свечение усиливается, но не "бьет" в глаза */
-    box-shadow: 0 0 20px rgba(255, 128, 64, 0.4), inset 0 0 10px rgba(255, 128, 64, 0.1);
-    transform: translateY(-2px);
+/* Наведение: наполнение "жидким" оранжевым светом */
+.nav-btn:hover, .cta-btn:hover, .show-more-btn:hover { 
+    color: #FFF;
+    border-color: rgba(255, 128, 64, 0.5);
+    background: rgba(255, 128, 64, 0.15); /* Цвет жидкости */
+    
+    box-shadow: 
+        inset 0 0 20px rgba(255, 128, 64, 0.4), /* Внутренний объем */
+        0 0 25px rgba(255, 128, 64, 0.4),      /* Внешнее свечение */
+        0 10px 25px rgba(0,0,0,0.5);
+        
+    transform: translateY(-3px) scale(1.02);
 }
 
-.cta-btn { padding: 24px 60px; font-size: 1rem; letter-spacing: 0.1em; font-weight: 600; min-width: 240px;}
+.cta-btn { padding: 24px 60px; font-size: 1rem; letter-spacing: 0.1em; font-weight: 700; min-width: 240px;}
 .btn-wrapper { margin-top: 60px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; width: 100%; }
-.btn-text { position: relative; z-index: 2; } 
+.btn-text { position: relative; z-index: 2; text-shadow: 0 2px 5px rgba(0,0,0,0.5); } 
 
 /* --- TYPOGRAPHY --- */
 h1, h2 { font-family: var(--font-headings); color: #FFF; text-align: center; text-transform: uppercase; }
+
+/* УБРАЛ ГРАДИЕНТ (МАСКУ) С H1 */
 h1 { 
     font-size: clamp(3rem, 8vw, 7.5rem); 
     font-weight: 700; margin-bottom: 40px; line-height: 1.1; letter-spacing: -0.02em;
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0.5) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0.5) 100%);
+    color: #FFFFFF; /* Чистый белый */
 }
+
+/* На H2 оставил легкое затемнение снизу для объема, если нужно убрать и тут - напишите */
 h2 { 
     font-size: clamp(2rem, 5vw, 4.5rem); 
     font-weight: 600; margin-bottom: 70px; 
@@ -131,11 +154,9 @@ p { font-size: 1.15rem; color: var(--text-muted); font-weight: 400; margin-botto
     .card:hover, .project-card:hover, .client-box:hover, .accordion-item:hover { 
         transform: translateY(-5px); 
         border-color: rgba(255, 128, 64, 0.4); 
-        /* Мягкая тень */
         box-shadow: 0 10px 30px -10px rgba(255, 128, 64, 0.15);
     }
 }
-/* Спокойное свечение фонарика */
 .glow-bg { position: absolute; width: 700px; height: 700px; background: radial-gradient(circle, rgba(255, 128, 64, 0.15) 0%, transparent 60%); opacity: 0; transform: translate(-50%, -50%); pointer-events: none; transition: opacity 0.5s; z-index: 0; }
 .card:hover .glow-bg { opacity: 1; }
 
@@ -147,16 +168,13 @@ p { font-size: 1.15rem; color: var(--text-muted); font-weight: 400; margin-botto
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; } 
 .project-card { aspect-ratio: 4/5; border-radius: 8px; background: #080808; position: relative; overflow: hidden; }
 
-/* КАРТИНКИ: ЦВЕТНЫЕ ПО УМОЛЧАНИЮ */
 .proj-img { 
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
     background-size: cover; background-position: center; transition: 0.5s; 
     z-index: 0; 
-    /* Убраны фильтры и прозрачность */
     opacity: 1; 
     filter: none; 
 }
-/* При наведении чуть затемняем, чтобы видео было лучше видно */
 @media (hover: hover) { .project-card:hover .proj-img { opacity: 0; } }
 
 .proj-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; z-index: 1; }
